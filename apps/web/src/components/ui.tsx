@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
 

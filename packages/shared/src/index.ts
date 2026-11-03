@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export * from "./jd";
+
 /** 目标岗位画像：前端岗常见能力项 */
 export const ROLE_PRESETS = [
   {
