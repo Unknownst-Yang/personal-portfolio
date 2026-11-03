@@ -1,0 +1,19 @@
+{
+  "name": "frontend-lab",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @lab/web test:e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "turbo": "^2.11.10",
+    "typescript": "^7.0.2"
+  }
+}

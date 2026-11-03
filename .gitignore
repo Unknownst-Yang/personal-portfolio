@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+.env
+.env.local
+.DS_Store
+*.log
