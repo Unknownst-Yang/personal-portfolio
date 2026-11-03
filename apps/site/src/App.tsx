@@ -1,4 +1,5 @@
 import { Mail, MapPin } from "lucide-react";
+import { CursorCharacter } from "./components/CursorCharacter";
 import { site } from "./lib/site-content";
 
 const LEVELS = ["", "了解", "会用", "熟练", "精通", "专家"];
@@ -16,6 +17,8 @@ function GithubMark({ size = 15 }: { size?: number }) {
 export default function App() {
   return (
     <div className="starfield relative min-h-screen overflow-x-hidden">
+      <CursorCharacter />
+
       {/* 导航 */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-edge bg-void/70 backdrop-blur-md">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
