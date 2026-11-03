@@ -4,19 +4,19 @@
 
 ## 技术栈
 
-| 工具 | 版本 | 用途 |
-|---|---|---|
-| pnpm | 10.x | 包管理 + workspace |
-| Turborepo | 2.11 | monorepo 任务编排与缓存 |
-| TypeScript | 7.0 | 全仓库严格类型 |
-| Vite | 8.3 | 构建与开发服务器 |
-| React | 19.3 | UI 框架 |
-| Tailwind CSS | 4.3 | CSS-first 样式方案 |
-| shadcn 风格组件 | - | `src/components/ui.tsx`（cva + tailwind-merge） |
-| Zod | 4.6 | 运行时 schema 校验 |
-| Biome | 2.6 | Lint + Format（替代 ESLint + Prettier） |
-| Playwright | 1.64 | E2E 测试（Chromium / Firefox / WebKit） |
-| Vitest | 5.0 | 单元测试 |
+| 工具            | 版本 | 用途                                            |
+| --------------- | ---- | ----------------------------------------------- |
+| pnpm            | 10.x | 包管理 + workspace                              |
+| Turborepo       | 2.11 | monorepo 任务编排与缓存                         |
+| TypeScript      | 7.0  | 全仓库严格类型                                  |
+| Vite            | 8.3  | 构建与开发服务器                                |
+| React           | 19.3 | UI 框架                                         |
+| Tailwind CSS    | 4.3  | CSS-first 样式方案                              |
+| shadcn 风格组件 | -    | `src/components/ui.tsx`（cva + tailwind-merge） |
+| Zod             | 4.6  | 运行时 schema 校验                              |
+| Biome           | 2.6  | Lint + Format（替代 ESLint + Prettier）         |
+| Playwright      | 1.64 | E2E 测试（Chromium / Firefox / WebKit）         |
+| Vitest          | 5.0  | 单元测试                                        |
 
 ## 目录结构
 
