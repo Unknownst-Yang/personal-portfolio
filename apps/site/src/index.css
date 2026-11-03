@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #08080a;
+  --color-surface: #101014;
+  --color-surface-2: #16161c;
+  --color-edge: rgba(255, 255, 255, 0.08);
+  --color-ink: #e8e8ea;
+  --color-ink-dim: #8a8a94;
+  --color-ice: #7dd3fc;
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-void);
+  }
+
+  body {
+    @apply bg-void text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-ice) 30%, transparent);
+  }
+}
+
+@layer utilities {
+
+  /* 极淡的星空网格：几乎看不见才有高级感 */
+  .starfield {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+      radial-gradient(1px 1px at 68% 42%, rgba(125, 211, 252, 0.45) 50%, transparent 50%),
+      radial-gradient(1px 1px at 84% 76%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      64px 64px,
+      64px 64px;
+  }
+
+  .hairline {
+    border-color: var(--color-edge);
+  }
+}
