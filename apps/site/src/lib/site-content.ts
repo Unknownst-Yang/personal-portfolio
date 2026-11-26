@@ -106,9 +106,18 @@ export const site = {
       summary: "把 AI 大模型纳入项目制作流程，同时保留人工判断与验证。",
       items: [
         { name: "国内外大模型", level: 5, note: "能够熟练应用国内外模型进行项目制作" },
-        { name: "Skill 调用", level: 3, note: "通过 Skill 扩展 AI 的任务执行能力" },
+        {
+          name: "Codex / Claude Code",
+          level: 4,
+          note: "用于代码生成、调试、重构与技术方案比较",
+        },
+        { name: "Prompt / MCP / Skills", level: 3, note: "组织模型调用、工具连接与任务执行流程" },
         { name: "AI 辅助开发", level: 4, note: "用于需求拆解、代码生成、动效调整与问题排查" },
-        { name: "素材与资料检索", level: 4, note: "借助 AI 检索设计素材和开发参考资料" },
+        {
+          name: "GitHub 工作流优化",
+          level: 3,
+          note: "借鉴开源项目优化本地 AI 模型与开发工具链",
+        },
       ],
     },
   ] as SkillGroup[],
