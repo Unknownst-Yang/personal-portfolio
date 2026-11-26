@@ -1,57 +1,64 @@
-# frontend-lab
+# YANG YUXUAN · Personal Portfolio
 
-前端工程化练习场。用一套现代工具链把一个真实的小应用跑通：**技能矩阵评估器**。
+杨羽轩的个人前端作品集与技术练习仓库，使用 pnpm monorepo 组织个人网站、前端练习应用和共享代码。
+
+- **个人作品集**：[Unknownst-Yang/personal-portfolio](https://github.com/Unknownst-Yang/personal-portfolio)
+- **GitHub 主页**：[Unknownst-Yang](https://github.com/Unknownst-Yang)
+- **邮箱**：[y69808803@qq.com](mailto:y69808803@qq.com)
+
+## 项目结构
+
+```text
+frontend-lab/
+├── apps/
+│   ├── site/       # React 19 个人作品集
+│   └── web/        # 技能矩阵评估器练习项目
+├── packages/
+│   └── shared/     # Zod schema 与共享匹配算法
+├── package.json
+├── pnpm-workspace.yaml
+└── turbo.json
+```
+
+## 个人作品集
+
+`apps/site` 是当前主作品，采用 React 19、TypeScript、Vite、Tailwind CSS 与 Playwright：
+
+- 四段式固定导航与章节自动高亮
+- 黑白灰单色视觉、动态玻璃材质与滚动渐显
+- 指针倾斜、果冻形变和层叠折射效果
+- 技能分类切换与移动端响应式布局
+- 减少动效适配及浏览器交互验证
+
+## 其他项目
+
+- [NEXTEK NEXUS（工业智能交互中枢）](https://github.com/Unknownst-Yang/CreativeSystem)：Vue 3 前端页面与数据可视化项目。
 
 ## 技术栈
 
-| 工具            | 版本 | 用途                                            |
-| --------------- | ---- | ----------------------------------------------- |
-| pnpm            | 10.x | 包管理 + workspace                              |
-| Turborepo       | 2.11 | monorepo 任务编排与缓存                         |
-| TypeScript      | 7.0  | 全仓库严格类型                                  |
-| Vite            | 8.3  | 构建与开发服务器                                |
-| React           | 19.3 | UI 框架                                         |
-| Tailwind CSS    | 4.3  | CSS-first 样式方案                              |
-| shadcn 风格组件 | -    | `src/components/ui.tsx`（cva + tailwind-merge） |
-| Zod             | 4.6  | 运行时 schema 校验                              |
-| Biome           | 2.6  | Lint + Format（替代 ESLint + Prettier）         |
-| Playwright      | 1.64 | E2E 测试（Chromium / Firefox / WebKit）         |
-| Vitest          | 5.0  | 单元测试                                        |
+| 分类        | 技术                                               |
+| ----------- | -------------------------------------------------- |
+| 前端        | React 19、Vue 3、TypeScript、JavaScript、HTML、CSS |
+| 构建与状态  | Vite、Vue Router、Pinia、Tailwind CSS              |
+| UI 与可视化 | Element Plus、ECharts、SCSS、Figma                 |
+| 工程与测试  | pnpm、Turborepo、Biome、Vitest、Playwright         |
+| AI 应用     | AI 大模型辅助开发、Skill 调用、素材与资料检索      |
 
-## 目录结构
+## 本地运行
 
-    frontend-lab/
-    ├── apps/
-    │   └── web/            # Vite + React 应用
-    │       ├── e2e/        # Playwright 测试
-    │       └── src/
-    │           ├── components/ui.tsx   # shadcn 风格基础组件
-    │           └── lib/skills.ts       # Zod 校验封装
-    └── packages/
-        └── shared/         # 跨包共享：schema + 匹配算法
+```bash
+pnpm install
+pnpm dev
+```
 
-## 命令
+个人网站默认运行在 `http://localhost:5174`。
 
-    pnpm install        # 安装依赖
-    pnpm dev            # 启动开发服务器 (http://localhost:5173)
-    pnpm build          # 构建全部
-    pnpm typecheck      # 类型检查
-    pnpm lint           # Biome 检查
-    pnpm format         # Biome 自动格式化
-    pnpm test           # 单元测试
-    pnpm test:e2e       # E2E 测试 (会自己拉起 dev server)
+## 质量检查
 
-## 学习路径建议
-
-1. 先读 `packages/shared/src/index.ts` —— 理解 Zod schema 和纯函数如何被复用
-2. 再读 `apps/web/src/App.tsx` —— 理解表单状态、派生数据 (`useMemo`) 和校验反馈
-3. 改一个字段，试着用 **context7 MCP** 让 AI 查最新的 Zod / Tailwind 4 文档
-4. 跑 `pnpm test:e2e`，看 Playwright 跨三个浏览器引擎跑通
-5. 尝试把这个项目部署到 Vercel / Cloudflare Pages
-
-## 下一步可以做什么
-
-- 加 `vitest` 单元测试覆盖 `evaluate()`
-- 用 `pnpm dlx shadcn@latest add ...` 引入真正的 shadcn 组件
-- 加 `tanstack/react-query` + 一个真实 API
-- 加 `turbo` 远程缓存（Vercel Remote Cache）
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm --filter @lab/site test:e2e
+```
