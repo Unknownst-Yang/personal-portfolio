@@ -400,23 +400,26 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: clamp(0.55rem, 1.2vw, 0.95rem);
   margin: 0;
   font-weight: 580;
-  letter-spacing: -0.07em;
-  line-height: 0.8;
+  letter-spacing: -0.065em;
+  line-height: 1;
 }
 
 .hero-name {
-  font-size: clamp(4.4rem, 10.5vw, 9.6rem);
+  font-size: clamp(4.15rem, 9.8vw, 8.9rem);
+  line-height: 0.86;
 }
 
 .hero-romanized {
-  margin-top: 0.22em;
+  margin-top: 0;
   color: transparent;
   font-family: var(--font-mono);
-  font-size: clamp(1.1rem, 2.35vw, 2rem);
+  font-size: clamp(0.72rem, 1.35vw, 1.12rem);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.24em;
+  line-height: 1;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34);
 }
 
@@ -869,6 +872,76 @@ button:focus-visible,
 .profile-contact a:hover {
   background: rgba(255, 255, 255, 0.09);
   color: #fff;
+}
+
+.honors-block {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.28fr) 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-top: clamp(4rem, 8vw, 7rem);
+  margin-top: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--line);
+}
+
+.honors-heading > span {
+  color: rgba(255, 255, 255, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+.honors-heading h3 {
+  margin: 1.1rem 0 0;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 480;
+  letter-spacing: -0.05em;
+}
+
+.honors-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.honors-list li {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  gap: 0.7rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.honor-index {
+  padding-top: 0.25rem;
+  color: rgba(255, 255, 255, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+}
+
+.honor-kind {
+  color: rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.07em;
+}
+
+.honors-list h4 {
+  margin: 0.45rem 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.honors-list p {
+  margin: 0.42rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.75;
 }
 
 .project-list {
@@ -1494,6 +1567,11 @@ button:focus-visible,
     grid-template-columns: 1fr;
   }
 
+  .honors-block {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
   .profile-panel {
     max-width: 34rem;
   }
@@ -1642,6 +1720,10 @@ button:focus-visible,
 
   .about-statement {
     font-size: clamp(1.55rem, 7vw, 2.15rem);
+  }
+
+  .honors-list {
+    grid-template-columns: 1fr;
   }
 
   .principles-list {

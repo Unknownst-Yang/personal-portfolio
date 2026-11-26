@@ -116,6 +116,27 @@ export default function App() {
                 </JellyPanel>
               </Reveal>
             </div>
+
+            <Reveal className="honors-block" delay={120}>
+              <div className="honors-heading">
+                <span>HONORS / AWARDS</span>
+                <h3>荣誉与奖项</h3>
+              </div>
+              <ul className="honors-list" aria-label="荣誉与奖项">
+                {site.honors.map((honor, index) => (
+                  <li key={honor.title}>
+                    <span className="honor-index" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <div>
+                      <span className="honor-kind">{honor.kind}</span>
+                      <h4>{honor.title}</h4>
+                      <p>{honor.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 

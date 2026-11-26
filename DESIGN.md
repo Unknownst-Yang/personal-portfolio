@@ -112,4 +112,4 @@ pnpm --filter @lab/site test:e2e
 ## 当前项目
 
 1. 个人作品集网站：[Unknownst-Yang/personal-portfolio](https://github.com/Unknownst-Yang/personal-portfolio)
-2. NEXTEK NEXUS（工业智能交互中枢）：[Unknownst-Yang/CreativeSystem](https://github.com/Unknownst-Yang/CreativeSystem)
+2. NEXTEK KAIROS（瞬衡）：[Unknownst-Yang/CreativeSystem](https://github.com/Unknownst-Yang/CreativeSystem)

@@ -86,3 +86,24 @@ test("shows the owner profile and project repository links", async ({ page }) =>
     page.locator('a[href="https://github.com/Unknownst-Yang/CreativeSystem"]'),
   ).toBeVisible();
 });
+
+test("keeps the pinyin clear of the primary name", async ({ page }) => {
+  await page.goto("/");
+
+  const spacing = await page.evaluate(() => {
+    const name = document.querySelector(".hero-name")?.getBoundingClientRect();
+    const pinyin = document.querySelector(".hero-romanized")?.getBoundingClientRect();
+    return name && pinyin ? pinyin.top - name.bottom : -1;
+  });
+
+  expect(spacing).toBeGreaterThanOrEqual(6);
+});
+
+test("shows honors and awards", async ({ page }) => {
+  await page.goto("/");
+
+  const honors = page.getByRole("list", { name: "荣誉与奖项" });
+  await expect(honors).toContainText("校二等奖学金");
+  await expect(honors).toContainText("浙江省统计方案设计大赛");
+  await expect(honors).toContainText("浙江省市场调研与分析大赛");
+});

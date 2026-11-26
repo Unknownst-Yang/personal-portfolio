@@ -43,6 +43,12 @@ export interface FutureGoal {
   description: string;
 }
 
+export interface Honor {
+  title: string;
+  detail: string;
+  kind: string;
+}
+
 export const site = {
   name: "杨羽轩",
   romanizedName: "YANG YUXUAN",
@@ -73,6 +79,29 @@ export const site = {
     "让 AI 参与探索，但由自己完成判断和验收。",
     "设计、性能和工程质量需要同时成立。",
   ],
+
+  honors: [
+    {
+      title: "校二等奖学金、校三等奖学金",
+      detail: "在校期间获得两次校级奖学金",
+      kind: "奖学金",
+    },
+    {
+      title: "国才杯初级证书",
+      detail: "英语能力认证",
+      kind: "证书",
+    },
+    {
+      title: "浙江省统计方案设计大赛 · 团队一等奖",
+      detail: "使用 Python 对调查数据进行聚类分析，为统计方案提供数据支持",
+      kind: "省级竞赛",
+    },
+    {
+      title: "浙江省市场调研与分析大赛 · 团队一等奖",
+      detail: "使用 Python 生成数据可视化效果，辅助调研结论表达与展示",
+      kind: "省级竞赛",
+    },
+  ] as Honor[],
 
   skillGroups: [
     {
@@ -134,10 +163,11 @@ export const site = {
       highlight: true,
     },
     {
-      title: "NEXTEK NEXUS（工业智能交互中枢）",
+      title: "NEXTEK KAIROS（瞬衡）",
       summary:
-        "围绕智能制造业务场景，完成 NEXTEK 品牌官网与员工工作台两套前端页面体系，覆盖数据看板、设备、产线、订单、报警与能耗等模块。",
-      challenge: "用统一视觉与路由体系组织公开站和员工工作台，同时保持多页面状态与图表交互清晰。",
+        "面向制造企业运营管理的前端平台，将设备状态、产线进度、生产订单、报警和能耗数据汇总到统一工作台，并提供配套品牌官网。",
+      challenge:
+        "用统一信息架构同时承载品牌展示与实时运营页面，保持多页面导航、状态管理和数据可视化清晰。",
       stack: ["Vue 3", "Vue Router", "Pinia", "Element Plus", "ECharts", "SCSS"],
       year: "2026.06",
       repo: "https://github.com/Unknownst-Yang/CreativeSystem",
@@ -153,8 +183,8 @@ export const site = {
     },
     {
       period: "2026.06",
-      title: "NEXTEK NEXUS（工业智能交互中枢）",
-      detail: "完成品牌官网与员工工作台的前端页面、路由、状态管理和数据可视化。",
+      title: "NEXTEK KAIROS（瞬衡）",
+      detail: "构建制造企业设备、产线、订单、报警与能耗的一体化运营前端。",
     },
     {
       period: "本科在读",

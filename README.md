@@ -32,7 +32,7 @@ frontend-lab/
 
 ## 其他项目
 
-- [NEXTEK NEXUS（工业智能交互中枢）](https://github.com/Unknownst-Yang/CreativeSystem)：Vue 3 前端页面与数据可视化项目。
+- [NEXTEK KAIROS（瞬衡）](https://github.com/Unknownst-Yang/CreativeSystem)：面向制造企业运营管理的前端平台，集中呈现设备、产线、订单、报警和能耗数据。
 
 ## 技术栈
 
