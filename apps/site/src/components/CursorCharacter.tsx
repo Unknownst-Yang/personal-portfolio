@@ -13,6 +13,7 @@ export function CursorCharacter() {
     let frame = 0;
     let mouseX = 0;
     let mouseY = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function apply() {
       frame = 0;
@@ -29,6 +30,7 @@ export function CursorCharacter() {
     }
 
     function onMove(event: PointerEvent) {
+      if (reducedMotion.matches) return;
       mouseX = event.clientX;
       mouseY = event.clientY;
       // rAF 节流：避免高频 pointermove 造成掉帧
@@ -43,17 +45,19 @@ export function CursorCharacter() {
   }, []);
 
   return (
-    <div
-      ref={bodyRef}
-      aria-hidden
-      className="pointer-events-none fixed right-8 bottom-8 z-30 hidden lg:block"
-      style={{ transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-    >
-      <svg width="132" height="150" viewBox="0 0 132 150" fill="none" className="character-float">
-        <title>跟随鼠标的线稿机器人</title>
+    <div ref={bodyRef} aria-hidden className="cursor-character">
+      <svg
+        width="132"
+        height="150"
+        viewBox="0 0 132 150"
+        fill="none"
+        className="character-float"
+        aria-hidden="true"
+        focusable="false"
+      >
         {/* 天线 */}
-        <path d="M66 26V14" stroke="currentColor" strokeWidth="1.5" className="text-ice" />
-        <circle cx="66" cy="11" r="3.5" className="fill-ice/80" />
+        <path d="M66 26V14" stroke="rgba(255,255,255,0.62)" strokeWidth="1.4" />
+        <circle cx="66" cy="11" r="3.5" fill="rgba(255,255,255,0.82)" />
 
         {/* 头 */}
         <rect
@@ -62,34 +66,33 @@ export function CursorCharacter() {
           width="88"
           height="70"
           rx="18"
-          stroke="currentColor"
+          stroke="rgba(255,255,255,0.25)"
           strokeWidth="1.5"
-          className="text-ink/25"
+          fill="rgba(255,255,255,0.035)"
         />
 
         {/* 眼睛 */}
         <g ref={eyeRef} className="character-eyes">
-          <circle cx="52" cy="58" r="7" className="fill-ice/90" />
-          <circle cx="80" cy="58" r="7" className="fill-ice/90" />
+          <circle cx="52" cy="58" r="7" fill="rgba(255,255,255,0.88)" />
+          <circle cx="80" cy="58" r="7" fill="rgba(255,255,255,0.88)" />
         </g>
 
         {/* 嘴 */}
         <path
           d="M56 78H76"
-          stroke="currentColor"
+          stroke="rgba(255,255,255,0.35)"
           strokeWidth="1.5"
           strokeLinecap="round"
-          className="text-ink/30"
         />
 
         {/* 身体 */}
         <path
           d="M40 100h52l10 44H30z"
-          stroke="currentColor"
+          stroke="rgba(255,255,255,0.2)"
           strokeWidth="1.5"
-          className="text-ink/20"
+          fill="rgba(255,255,255,0.02)"
         />
-        <circle cx="66" cy="120" r="4" className="fill-ice/60" />
+        <circle cx="66" cy="120" r="4" fill="rgba(255,255,255,0.64)" />
       </svg>
     </div>
   );
